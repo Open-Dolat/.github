@@ -1,0 +1,51 @@
+{
+  "version": "1.0.0",
+  "status": "target-convention",
+  "product": "sazman",
+  "organization": "sazman-ai",
+  "principles": [
+    "Naming-First",
+    "Naming-as-Code",
+    "Identity-Preservation",
+    "Lifecycle-First",
+    "Diff-First"
+  ],
+  "environments": [
+    "lab",
+    "staging",
+    "production"
+  ],
+  "patterns": {
+    "repository": "sazman-ai/<repository>",
+    "pages": "sazman.pages.dev",
+    "worker": "sazman-<component>-<environment>",
+    "database": "sazman-<scope>-<environment>",
+    "bucket": "sazman-<purpose>-<environment>",
+    "queue": "sazman-<event>-<environment>",
+    "workflow": "sazman-<process>-<environment>",
+    "table": "sazman_<entity>",
+    "api": "/v<major>/<resource>",
+    "environmentVariable": "SAZMAN_<NAME>",
+    "package": "@sazman-ai/<package>",
+    "newSchema": "urn:sazman:schema:<entity>:<version>"
+  },
+  "rules": [
+    "Generate names from validated parameters and provider-specific length constraints.",
+    "Separate human-facing names from immutable provider IDs, tenant IDs, workspace IDs and signed historical references.",
+    "Preserve existing API contracts and schema IDs until an explicit versioned migration is admitted.",
+    "No second canonical writer or permanent parallel runtime.",
+    "Do not silently truncate or reuse names; detect collisions before effects."
+  ],
+  "migration": [
+    "inventory",
+    "diff",
+    "verify-provider-identity-and-budget",
+    "backup-and-restore-test",
+    "admit",
+    "migrate-and-reconcile",
+    "cutover",
+    "independent-readback",
+    "retire-obsolete-aliases"
+  ],
+  "effectAuthorized": false
+}
